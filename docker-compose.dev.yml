@@ -1,0 +1,31 @@
+# Développement avec rechargement à chaud : docker compose -f docker-compose.dev.yml up --build
+services:
+  dev:
+    image: node:26-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev"
+    ports:
+      - "5173:5173"
+      - "1443:1443"
+    environment:
+      INITIAL_ADMIN_USERNAME: organisateur
+      INITIAL_ADMIN_PASSWORD: dev-password-14-chars
+      SQLITE_PATH: /data/backyard.sqlite
+    volumes:
+      - ./package.json:/app/package.json
+      - ./package-lock.json:/app/package-lock.json
+      - ./web/package.json:/app/web/package.json
+      - ./web/index.html:/app/web/index.html
+      - ./web/vite.config.ts:/app/web/vite.config.ts
+      - ./web/tsconfig.json:/app/web/tsconfig.json
+      - ./web/public:/app/web/public
+      - ./web/src:/app/web/src
+      - ./server/package.json:/app/server/package.json
+      - ./server/tsconfig.json:/app/server/tsconfig.json
+      - ./server/src:/app/server/src
+      - ./server/db:/app/server/db
+      - ./coureurs-import.xlsx:/app/coureurs-import.xlsx
+      - dev-data:/data
+
+volumes:
+  dev-data:

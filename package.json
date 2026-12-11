@@ -1,0 +1,18 @@
+{
+  "name": "backyard-ensiie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BACK'IIE — Backyard de l'ENSIIE : chronométrage, suivi en direct et suivi des passages.",
+  "workspaces": ["web", "server"],
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "dev": "concurrently -n web,server -c green,magenta \"npm run dev -w web\" \"npm run dev -w server\"",
+    "watch": "concurrently -n web,server -c green,magenta \"npm run watch -w web\" \"npm run dev -w server\"",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "npm start -w server",
+    "typecheck": "npm run typecheck -w web && npm run typecheck -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

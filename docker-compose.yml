@@ -1,0 +1,16 @@
+services:
+  backyard:
+    build: .
+    image: backyard-ensiie
+    restart: unless-stopped
+    ports:
+      - "1443:1443"
+    env_file: .env
+    environment:
+      SQLITE_PATH: /data/backyard.sqlite
+      RUNNERS_IMPORT_FILE: /app/coureurs-import.xlsx
+    volumes:
+      - backyard-data:/data
+
+volumes:
+  backyard-data:
